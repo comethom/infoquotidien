@@ -37,7 +37,12 @@
 
         <div id="answer" class="answer" hidden>
           <p class="short" id="reponse"></p>
-          <p class="details" id="details"></p>
+          <div class="levels" role="group" aria-label="Niveau d'explication">
+            <button type="button" class="level-btn" data-level="1" aria-pressed="true">Simple</button>
+            <button type="button" class="level-btn" data-level="2" aria-pressed="false">Approfondi</button>
+            <button type="button" class="level-btn" data-level="3" aria-pressed="false">Expert</button>
+          </div>
+          <p class="details" id="details" aria-live="polite"></p>
           <aside class="bonus">
             <strong>Le saviez-vous ?</strong>
             <p id="bonus"></p>
