@@ -158,6 +158,29 @@ h1 {
 .answer { animation: rise .35s ease; }
 
 .short { font-size: 1.15rem; font-weight: 600; margin: 0 0 14px; }
+.levels {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.level-btn {
+  flex: 1;
+  min-height: 38px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 .9rem var(--font-body);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.level-btn:hover { color: var(--text); }
+.level-btn[aria-pressed="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgba(16, 40, 80, 0.12); }
+
 .details { margin: 0 0 20px; }
 
 .bonus {

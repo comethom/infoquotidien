@@ -27,6 +27,20 @@ function formatDate(date, opts) {
   return date.toLocaleDateString("fr-FR", opts);
 }
 
+const LEVEL_KEY = "iq-niveau";
+let level = 1;
+try { level = Number(localStorage.getItem(LEVEL_KEY)) || 1; } catch (_) {}
+if (![1, 2, 3].includes(level)) level = 1;
+
+function renderLevel() {
+  const fact = factFor(current);
+  const text = [fact.details, fact.details2, fact.details3][level - 1] || fact.details;
+  $("details").textContent = text;
+  document.querySelectorAll(".level-btn").forEach((b) => {
+    b.setAttribute("aria-pressed", String(Number(b.dataset.level) === level));
+  });
+}
+
 let todayIndex = Math.max(0, dayIndex(new Date()));
 let current = todayIndex;
 
@@ -43,7 +57,7 @@ function render() {
   $("num").textContent = `Question n° ${current + 1}`;
   $("question").textContent = fact.question;
   $("reponse").textContent = fact.reponse;
-  $("details").textContent = fact.details;
+  renderLevel();
   $("bonus").textContent = fact.bonus;
 
   $("date-label").textContent = current === todayIndex
@@ -116,6 +130,14 @@ function readHash() {
 $("reveal").addEventListener("click", () => {
   $("reveal").hidden = true;
   $("answer").hidden = false;
+});
+
+document.querySelectorAll(".level-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    level = Number(b.dataset.level);
+    try { localStorage.setItem(LEVEL_KEY, String(level)); } catch (_) {}
+    renderLevel();
+  });
 });
 
 $("prev").addEventListener("click", () => { if (current > 0) { current--; render(); } });
