@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Info Quotidienne</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--CONTENT-->
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="#" id="home-link">Info<span>Quotidienne</span></a>
+      <p class="tagline">Une question qu'on s'est tous posée. Une réponse par jour.</p>
+    </header>
+
+    <main>
+      <nav class="day-nav" aria-label="Navigation entre les jours">
+        <button id="prev" class="nav-btn" aria-label="Jour précédent">←</button>
+        <span id="date-label" class="date-label"></span>
+        <button id="next" class="nav-btn" aria-label="Jour suivant">→</button>
+      </nav>
+
+      <article class="card" id="card">
+        <div class="card-head">
+          <span class="emoji" id="emoji" aria-hidden="true"></span>
+          <span class="tag" id="categorie"></span>
+          <span class="num" id="num"></span>
+        </div>
+        <h1 id="question"></h1>
+
+        <button id="reveal" class="reveal-btn">Voir la réponse</button>
+
+        <div id="answer" class="answer" hidden>
+          <p class="short" id="reponse"></p>
+          <p class="details" id="details"></p>
+          <aside class="bonus">
+            <strong>Le saviez-vous ?</strong>
+            <p id="bonus"></p>
+          </aside>
+          <div class="actions">
+            <button id="share" class="ghost-btn">Copier pour partager</button>
+            <span id="share-msg" class="share-msg" role="status"></span>
+          </div>
+        </div>
+      </article>
+
+      <p class="countdown" id="countdown"></p>
+
+      <section class="archive" id="archive">
+        <h2>Les jours précédents</h2>
+        <ul id="archive-list"></ul>
+      </section>
+    </main>
+
+    <footer>Une nouvelle question chaque jour à minuit.</footer>
+  </div>
+<!--/CONTENT-->
+  <script src="facts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
